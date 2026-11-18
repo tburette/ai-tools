@@ -9,14 +9,7 @@ Launch two independent research subagents. Start them through the host's delegat
 
 ## Prepare and delegate
 
-Prepare one self-contained brief containing:
-
-- The user's full question and requested deliverable.
-- Relevant context already available to the parent, including inspected code or data when applicable.
-- Exact identifiers, representative examples, constraints, and known facts or leads.
-- Genuine unknowns and what the research must establish.
-
-Preserve details needed to interpret examples correctly. Exclude secrets and unrelated conversation history. State whether the requested deliverable is research only or whether implementation will follow.
+Prepare one self-contained brief with the user's full question and requested deliverable, the relevant context already available to the parent (inspected code or data, exact identifiers, constraints, known facts or leads), and the genuine unknowns the research must establish. Exclude secrets and unrelated conversation history, and state whether the deliverable is research only or implementation will follow.
 
 Give every researcher the same self-contained brief, its assigned personality, search approach, and the shared instructions below. They must not inherit the parent conversation transcript.
 
@@ -26,7 +19,7 @@ Scope restrictions are prompt instructions unless the selected agent already has
 
 Launch all researchers to make them work in parallel before waiting.
 
-**Codex only:** use `collaboration.spawn_agent` or its exposed equivalent with a distinct `task_name`, `fork_turns: "none"`, and the complete researcher prompt in `message`. Default to `model: "gpt-6.1-sol"` and `reasoning_effort: "xhigh"` unless the caller overrides them. If unavailable, use the strongest generally available model, not a cheap reasoning model.
+**Codex only:** use `collaboration.spawn_agent` or its exposed equivalent with a distinct `task_name`, `fork_turns: "none"`, and the complete researcher prompt in `message`. For the model, pick the current default flagship but not the most advanced and therefore expensive one. (This means gpt-6.2-sol at the time of writing). If that default is unavailable, fall back to an average model: not the strongest, but not a cheap model either.
 
 **OpenCode only:** prefer an available restricted `web-researcher`; otherwise use `general` or a web-capable equivalent. Supply a distinct `description` and complete `prompt`.
 
@@ -52,7 +45,7 @@ Keep returned IDs for collecting reports, not for starting another researcher in
 >
 > Unless the brief specifies another budget, make at most 8 search queries and attempt to open at most 10 distinct pages. Count each query separately, including batched queries. Count failed page opens toward the page budget; repeated reads of the same page do not consume another distinct-page slot. Stop earlier when further searches add little.
 >
-> Aim for 500–700 words, extending only when essential details require it. Return:
+> Aim for 600–800 words, extending only when essential details require it. Return:
 >
 > - Your recommendation or main conclusion.
 > - Three to five useful findings with direct source links beside them.
