@@ -1,0 +1,4 @@
+interface:
+  display_name: "WP Page Captures"
+  short_description: "Screenshot all WordPress pages and build an HTML gallery"
+  default_prompt: "Use $wp-page-captures to screenshot the pages of this WordPress at the requested viewport(s) and report the generated gallery path."
