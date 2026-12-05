@@ -93,6 +93,11 @@ See `css-inspector/`.
   the snapshot, all in a single script call. This would make using the skill way
   easier
 
+## wp-page-captures
+
+- Add a short delay after images and fonts are ready, just before taking the
+  screenshot, so Chromium has time to paint photos and other page content.
+
 ## website-visual-diff
 
 - The visual comparison produces noisy diffs when a change shifts content vertically: every pixel below the shift is reported as changed even when the same content is only displaced. This makes it difficult to identify the actual visual differences and the location of the layout shift.
