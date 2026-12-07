@@ -21,7 +21,7 @@ For each item:
 
 1. **Investigate and decide.** Read the code or content the item is about. Decide what action or change is warranted; items are often a starting point, not a specification. 
 2. **Write the plan**: what you found, what you intend to change, which files, how you will verify.
-3. **Independent review of the plan.** Send the plan to a fresh reviewer conversation and ask what is wrong, what is missing, what should not be done at all, and what could be improved. By default use the skill `codex-conversation` to launch the independent review. If no change is warranted, have the reviewer challenge that conclusion
+3. **Independent review of the plan.** Send the plan to a fresh reviewer conversation and ask what is wrong, what is missing, what should not be done at all, and what could be improved. By default use the skill `codex-conversation` to launch the independent review (if you are codex use a subagent instead, if you're not sure what you ar use the skill). If no change is warranted, have the reviewer challenge that conclusion
 4. **Merge the reviewer feedback.** Adopt what holds. Push back on what does not — scope creep, exotic cases, speculation, or anything that contradicts the user's instructions or the repository's own guidance. The smallest coherent change wins.
 5. **Implement** the merged plan. Include the necessary callers, tests, and documentation; leave unrelated work and unrelated cleanup alone.
 6. **Independent review of the changes.** In the same reviewer conversation, present the actual diff (or the changed files) plus what you pushed back on and why, and ask for a review of the implementation.
@@ -44,7 +44,7 @@ You may report important information not related directly to an item.
 
 The reviewer is a separate conversation with its own context.
 
-Codex through the `codex-conversation` skill is the default way to run the reviewer: start a fresh conversation for each new item. Continue that conversation to review the changes made after the implementation.
+Codex through the `codex-conversation` skill is the default way to run the reviewer: start a fresh conversation for each new item. Continue that conversation to review the changes made after the implementation. If you are codex use a sub agent. If you are not Codex and `codex-conversation` is not available, then just report that problem and stop.
 
 Each prompt should contain: an explicit instruction that the reviewer must not modify files (read-only review), the item as written, the repository path if any, your plan or your diff, and the questions you want answered. Rank the answer by importance and ask for brevity — a reviewer that restates your plan wastes a round.
 
