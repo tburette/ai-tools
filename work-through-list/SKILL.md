@@ -26,7 +26,7 @@ For each item:
 5. **Implement** the merged plan. Include the necessary callers, tests, and documentation; leave unrelated work and unrelated cleanup alone.
 6. **Independent review of the changes.** In the same reviewer conversation, present the actual diff (or the changed files) plus what you pushed back on and why, and ask for a review of the implementation.
 7. **Finish the fixes** the second review justifies, pushing back where you disagree.
-8. **Verify.** Run the project's own documented checks and read their output; a successful edit is not verification. Failures block the commit: fix them, or report exactly what could not be run or could not pass.
+8. **Verify.** Run the project's own documented checks and read their output; a successful edit is not verification. Failures block the commit: fix them, or report immediately exactly what could not be run or could not pass.
 9. **Remove temporary files** that were created while working on this item and are no longer needed.
 9. **Commit and mark done.** If in a Git repository commit the changes related to this item's changes (no pre-existing changes, scratch files, logs, ..). One commit per item, split into multiple commits only when the changes genuinely hold separate concerns. If the list of items is in a file containing status markers for each item : update the item in that file. Include the file in the commit if it is part of the git repository.Count the item as done only once the commit succeeds.
 
