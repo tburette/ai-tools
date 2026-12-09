@@ -169,10 +169,11 @@ export function resolveExecutablePath(browserType, browserName, explicitPath) {
   if (executablePath) return executablePath;
 
   throw new Error(
-    "No usable Firefox executable was found. Install or expose a compatible "
-      + "Playwright Firefox runtime, or pass --executable-path to a non-Snap Firefox. "
-      + "The system Snap Firefox is not a safe default here because its private /tmp "
-      + "hides Playwright's temporary profile and juggler pipe.",
+    "Firefox is not installed for Playwright.\n"
+      + "Install it with: npx playwright install firefox.\n"
+      + "Alternatively, pass --executable-path to (non-Snap) Firefox.\n"
+      + "Note: a Snap Firefox cannot be used because it uses a private /tmp "
+      + "that hides Playwright's temporary profile.",
   );
 }
 
