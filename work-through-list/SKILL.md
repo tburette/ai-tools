@@ -21,7 +21,7 @@ For each item:
 
 1. **Investigate and decide.** Read the code or content the item is about. Decide what action or change is warranted; items are often a starting point, not a specification. 
 2. **Write the plan**: what you found, what you intend to change, which files, how you will verify.
-3. **Independent review of the plan.** Send the plan to a fresh reviewer conversation and ask what is wrong, what is missing, what should not be done at all, and what could be improved. By default use the skill `codex-conversation` to launch the independent review (if you are codex use a subagent instead, if you're not sure what you ar use the skill). If no change is warranted, have the reviewer challenge that conclusion
+3. **Independent review of the plan.** Send the plan to a fresh reviewer conversation and ask what is wrong, what is missing, what should not be done at all, and what could be improved. By default use the skill `opencode-conversation` to launch the independent review (if you are opencode use a subagent instead, if you're not sure what you are use the skill). If no change is warranted, have the reviewer challenge that conclusion
 4. **Merge the reviewer feedback.** Adopt what holds. Push back on what does not — scope creep, exotic cases, speculation, or anything that contradicts the user's instructions or the repository's own guidance. The smallest coherent change wins.
 5. **Implement** the merged plan. Include the necessary callers, tests, and documentation; leave unrelated work and unrelated cleanup alone.
 6. **Independent review of the changes.** In the same reviewer conversation, present the actual diff (or the changed files) plus what you pushed back on and why, and ask for a review of the implementation.
@@ -44,19 +44,20 @@ You may report important information not related directly to an item.
 
 The reviewer is a separate conversation with its own context.
 
-Codex through the `codex-conversation` skill is the default way to run the reviewer: start a fresh conversation for each new item. Continue that conversation to review the changes made after the implementation. If you are codex use a sub agent. If you are not Codex and `codex-conversation` is not available, then just report that problem and stop.
+Opencode through the `opencode-conversation` skill is the default way to run the reviewer: start a fresh conversation for each new item. Continue that conversation to review the changes made after the implementation. If you are opencode use a sub agent. If you are not opencode and `opencode-conversation` is not available, then this skill can't be used.
 
-Each prompt should contain: an explicit instruction that the reviewer must not modify files (read-only review), the item as written, the repository path if any, your plan or your diff, and the questions you want answered. Rank the answer by importance and ask for brevity — a reviewer that restates your plan wastes a round.
 
-Quote the exact lines under discussion; the reviewer cannot see your scratch files, logs, or test output unless you paste them. Long reviewer runs belong in a background process; read the result when it finishes. The codex wrapper grants write access, so "read-only" is an instruction to the reviewer, not something enforced.
-Reviewer feedback is advice. The user's instructions and the repository's `AGENTS.md` files outrank it, and so does your own evidence from the codebase.
+Each prompt should contain: an explicit instruction that the reviewer must not modify files (read-only review), the item as written, the repository path if any, your plan or your diff, and the questions you want answered. Order the questions by importance and ask for brevity.
+
+Quote the exact lines under discussion; the reviewer cannot see your scratch files, logs, or test output unless you paste them of give their path. Long reviewer runs belong in a background process; read the result when it finishes. 
+Reviewer feedback is advice. The user's instructions and the repository's `AGENTS.md` files outrank it, and so does your own evidence from the codebase. You can push back and disagree with the answers given.
 
 ## Boundaries
 
 Run the whole list without stopping for approval, unless the user asked for checkpoints.
-If an item needs authorization that only the user can give to be implemented, the response depends on whether the user stated that the work should be done interactively (eg. user asked to stop for approval) or not:
+If an item requires an interaction with the user such as an authorization that only the user can give, the action depends on whether the user stated that the work should be done interactively (eg. user asked to stop for approval) or not:
 if interactive : stop and ask the user
-if not interactive : mention the need for authorization, pause the work on the current item requiring approval, keep working on other items. When you stop, if there are items still requiring authorization : say so.
+if not interactive : mention the need to interact with the user, pause the work on the current item requiring approval, keep working on the other items. When you finish, if there are items still requiring user interaction: say so.
 Commit locally; never push, publish, or deploy unless the user explicitly asked.
 Write commit messages in the repository's existing style and follow its attribution conventions rather than imposing your own.
 If an item is blocked, finish what is safe, report the blocker precisely, and continue with the remaining items if they are independent.
