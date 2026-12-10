@@ -39,6 +39,8 @@ bash "<skill-directory>/scripts/continue.sh" "<session-id>" "<follow-up-prompt>"
 
 `continue.sh` fails with exit code 3 if the session does not exist, instead of letting OpenCode silently start a new, empty session.
 
+A lost ID is recoverable: `opencode session list` prints the sessions of the current project, newest first, with their id, auto-generated title and last use.
+
 ## Read the result
 
 Both commands emit the same plain-text format on stdout.
